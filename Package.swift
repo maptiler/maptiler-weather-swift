@@ -21,6 +21,10 @@ let package = Package(
             dependencies: [
                 .product(name: "MapTilerSDK", package: "maptiler-sdk-swift")
             ],
+            exclude: [
+                // Source map is kept in the repo for debugging only, not shipped in the bundle.
+                "Resources/maptiler-weather.umd.min.js.map"
+            ],
             resources: [
                 .process("Resources")
             ]

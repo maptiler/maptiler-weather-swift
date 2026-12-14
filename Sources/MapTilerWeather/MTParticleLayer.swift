@@ -51,6 +51,9 @@ public class MTParticleLayer: MTTileLayer, @unchecked Sendable {
     /// If this is true, the particles gets slightly larger as they become faster.
     public var fastIsLarger: Bool? = false
 
+    /// Whether the particles render trails. Turning it off is useful for debugging. Defaults to true.
+    public var renderTrails: Bool?
+
     /// Initializes a new particle layer.
     ///
     /// - Parameters:
@@ -97,6 +100,7 @@ public class MTParticleLayer: MTTileLayer, @unchecked Sendable {
         size = try container.decodeIfPresent(Double.self, forKey: .size)
         speed = try container.decodeIfPresent(Double.self, forKey: .speed)
         fastIsLarger = try container.decodeIfPresent(Bool.self, forKey: .fastIsLarger)
+        renderTrails = try container.decodeIfPresent(Bool.self, forKey: .renderTrails)
         try super.init(from: decoder)
     }
 
@@ -120,6 +124,7 @@ public class MTParticleLayer: MTTileLayer, @unchecked Sendable {
         try container.encodeIfPresent(size, forKey: .size)
         try container.encodeIfPresent(speed, forKey: .speed)
         try container.encodeIfPresent(fastIsLarger, forKey: .fastIsLarger)
+        try container.encodeIfPresent(renderTrails, forKey: .renderTrails)
         try super.encode(to: encoder)
     }
 
@@ -135,6 +140,7 @@ public class MTParticleLayer: MTTileLayer, @unchecked Sendable {
         case size
         case speed
         case fastIsLarger
+        case renderTrails
     }
 }
 
@@ -215,6 +221,13 @@ extension MTParticleLayer {
     @discardableResult
     public func fastIsLarger(_ value: Bool) -> Self {
         self.fastIsLarger = value
+        return self
+    }
+
+    /// Modifier. Sets the ``renderTrails``.
+    @discardableResult
+    public func renderTrails(_ value: Bool) -> Self {
+        self.renderTrails = value
         return self
     }
 }

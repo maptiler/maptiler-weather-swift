@@ -320,6 +320,10 @@ struct ContentView: View {
         case .wind:
             let newLayer = MTWindLayer()
                 .size(particleSize)
+                .color(MTRGBAColor(red: 255, green: 255, blue: 255, alpha: 255))
+                .fastColor(MTRGBAColor(red: 255, green: 0, blue: 0, alpha: 255))
+                .colorMinKph(29)
+                .colorMaxKph(30)
                 .repaintOnPausedAnimation(repaintOnPaused)
                 .timeInterpolation(timeInterpolation)
             setupEventBindings(for: newLayer)

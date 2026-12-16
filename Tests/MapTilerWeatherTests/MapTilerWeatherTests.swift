@@ -4,7 +4,7 @@ import XCTest
 final class MapTilerWeatherTests: XCTestCase {
     func testInitialization() throws {
         let weather = MapTilerWeather()
-        XCTAssertEqual(weather.version(), "1.0.1")
+        XCTAssertEqual(weather.version(), "1.1.0")
     }
 
     func testPressureLayerInitialization() throws {
@@ -48,4 +48,30 @@ final class MapTilerWeatherTests: XCTestCase {
         XCTAssertEqual(color?.alpha, 192)
     }
 
+    func testWindLayerColorRangeAndRenderTrailsEncoding() throws {
+        let layer = MTWindLayer()
+            .colorMinKph(10)
+            .colorMaxKph(80)
+            .renderTrails(false)
+
+        let data = try JSONEncoder().encode(layer)
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        XCTAssertEqual(json["colorMinKph"] as? Double, 10)
+        XCTAssertEqual(json["colorMaxKph"] as? Double, 80)
+        XCTAssertEqual(json["renderTrails"] as? Bool, false)
+        XCTAssertEqual(json["id"] as? String, "MapTiler Wind")
+
+        let decoded = try JSONDecoder().decode(MTWindLayer.self, from: data)
+        XCTAssertEqual(decoded.colorMinKph, 10)
+        XCTAssertEqual(decoded.colorMaxKph, 80)
+        XCTAssertEqual(decoded.renderTrails, false)
+    }
+
+    func testWindLayerOmitsUnsetColorRangeAndRenderTrails() throws {
+        let data = try JSONEncoder().encode(MTWindLayer())
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        XCTAssertNil(json["colorMinKph"])
+        XCTAssertNil(json["colorMaxKph"])
+        XCTAssertNil(json["renderTrails"])
+    }
 }

@@ -19,6 +19,16 @@ public class MTWindLayer: MTParticleLayer, @unchecked Sendable {
         return "WindLayer"
     }
 
+    /// Wind speed (km/h) at or below which particles use ``MTParticleLayer/color``. Must be >= 0.
+    ///
+    /// Between ``colorMinKph`` and ``colorMaxKph`` the particle color interpolates linearly. Defaults to 0.
+    public var colorMinKph: Double?
+
+    /// Wind speed (km/h) at or above which particles use ``MTParticleLayer/fastColor``.
+    ///
+    /// Must be >= ``colorMinKph``. Defaults to 144 (40 m/s).
+    public var colorMaxKph: Double?
+
     /// Initializes a new wind layer.
     ///
     /// - Parameters:
@@ -37,7 +47,22 @@ public class MTWindLayer: MTParticleLayer, @unchecked Sendable {
     }
 
     public required init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        colorMinKph = try container.decodeIfPresent(Double.self, forKey: .colorMinKph)
+        colorMaxKph = try container.decodeIfPresent(Double.self, forKey: .colorMaxKph)
         try super.init(from: decoder)
+    }
+
+    public override func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(colorMinKph, forKey: .colorMinKph)
+        try container.encodeIfPresent(colorMaxKph, forKey: .colorMaxKph)
+        try super.encode(to: encoder)
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case colorMinKph
+        case colorMaxKph
     }
 
     /// Picks wind data at a specific location.
@@ -52,6 +77,24 @@ public class MTWindLayer: MTParticleLayer, @unchecked Sendable {
         }
 
         return MTWindValue(dict: dict)
+    }
+}
+
+// MARK: - DSL Modifiers
+
+extension MTWindLayer {
+    /// Modifier. Sets the ``colorMinKph``.
+    @discardableResult
+    public func colorMinKph(_ value: Double) -> Self {
+        self.colorMinKph = value
+        return self
+    }
+
+    /// Modifier. Sets the ``colorMaxKph``.
+    @discardableResult
+    public func colorMaxKph(_ value: Double) -> Self {
+        self.colorMaxKph = value
+        return self
     }
 }
 

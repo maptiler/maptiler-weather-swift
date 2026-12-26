@@ -13,7 +13,7 @@ let package = Package(
     ],
     dependencies: [
         // Production URL for MapTiler SDK
-        .package(url: "https://github.com/maptiler/maptiler-sdk-swift.git", branch: "main")
+        .package(url: "https://github.com/maptiler/maptiler-sdk-swift.git", from: "3.0.0")
     ],
     targets: [
         .target(

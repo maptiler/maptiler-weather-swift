@@ -1,6 +1,11 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [1.1.1](https://github.com/maptiler/maptiler-weather-swift/releases/tag/1.1.1)
+Released on 2026-12-28.
+### Fixed
+- Dependency graph is now properly versioned.
+
 ## [1.1.0](https://github.com/maptiler/maptiler-weather-swift/releases/tag/1.1.0)
 Released on 2026-12-16.
 ### Added
